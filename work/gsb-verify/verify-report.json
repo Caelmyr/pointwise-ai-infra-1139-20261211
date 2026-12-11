@@ -1,0 +1,628 @@
+{
+  "checks": [
+    {
+      "detail": "lo=0 hi=0",
+      "name": "两端差均为 0",
+      "ok": true,
+      "stage": "stage1"
+    },
+    {
+      "detail": "{\"eligible\": false, \"hi\": \"1\", \"hi_difference\": \"0\", \"id\": \"band01\", \"lo\": \"0\", \"lo_difference\": \"0\", \"points\": [{\"above\": [6, 2], \"difference\": \"0\", \"standard\": \"41/6\", \"tolerance\": \"0\", \"trial\": \"41/6\"}, {\"above\": [6, 2], \"difference\": \"1/6\", \"standard\": \"21/4\", \"tolerance\": \"1/2\", \"trial\": \"65/12\"}, {\"above\": [1, 2], \"difference\": \"0\", \"standard\": \"25/6\", \"tolerance\": \"1\", \"trial\": \"25/6\"}], \"rule\": \"whole-closed-band\", \"worst_difference\": \"1/6\", \"worst_tolerance\": \"1/2\"}",
+      "name": "中间 1/2 处差值为 1/6（端点报告漏掉的回归）",
+      "ok": true,
+      "stage": "stage1"
+    },
+    {
+      "detail": "seal 1e6ae1f9f24e -> 1e6ae1f9f24e",
+      "name": "同一批证据重排/重切/重送不改变证据封印与判定",
+      "ok": true,
+      "stage": "stage1"
+    },
+    {
+      "detail": "",
+      "name": "重切后全带判定仍是 1/2 @ +1/6 拒绝",
+      "ok": true,
+      "stage": "stage1"
+    },
+    {
+      "detail": "[]",
+      "name": "按带许可不批准 [0,1]（approved 为空，印台回落旧版）",
+      "ok": true,
+      "stage": "stage1"
+    },
+    {
+      "detail": "",
+      "name": "候选版在 3/4 的预测磨耗 229/8 高于旧版 223/8",
+      "ok": true,
+      "stage": "stage1"
+    },
+    {
+      "detail": "",
+      "name": "真实压印状态 printed 且请求回执可回读",
+      "ok": true,
+      "stage": "stage1"
+    },
+    {
+      "detail": "standard",
+      "name": "机台采用旧版 standard",
+      "ok": true,
+      "stage": "stage1"
+    },
+    {
+      "detail": "",
+      "name": "实测工作容差为有理数 3/4",
+      "ok": true,
+      "stage": "stage1"
+    },
+    {
+      "detail": "{\"backing\": \"standard\", \"clean_stations\": 0, \"limit\": \"3/4\", \"removed\": \"13/2\", \"shim\": \"flat\", \"station_removed\": [\"1/4\", \"1/4\", \"1/4\", \"1/4\", \"1/4\", \"21/4\"], \"stations\": 6, \"stations_reworked\": 6, \"wear\": \"223/8\", \"window\": \"win34\"}",
+      "name": "擦除量与磨耗精确回读",
+      "ok": true,
+      "stage": "stage1"
+    },
+    {
+      "detail": "{\"form\": \"f1-band\", \"passes\": 1, \"printed\": 1, \"removed\": \"13/2\", \"trial_windows\": 0}",
+      "name": "印台独立账记录 1 次压印、旧版材料 13/2",
+      "ok": true,
+      "stage": "stage1"
+    },
+    {
+      "detail": "",
+      "name": "带 [1,2] 全闭区间不增磨耗（最差差 0 @2）→ 获准",
+      "ok": true,
+      "stage": "stage2"
+    },
+    {
+      "detail": "",
+      "name": "带 [4,5] 中段? 全带最大差 3/5 @4 → 不获准",
+      "ok": true,
+      "stage": "stage2"
+    },
+    {
+      "detail": "['b1']",
+      "name": "按带许可只批准 b1",
+      "ok": true,
+      "stage": "stage2"
+    },
+    {
+      "detail": "{\"approved\": [\"b1\"], \"approved_extent\": [[\"1\", \"2\"]], \"bands\": [{\"approved\": true, \"hi\": \"2\", \"id\": \"b1\", \"lo\": \"1\"}, {\"approved\": false, \"hi\": \"5\", \"id\": \"b2\", \"lo\": \"4\"}], \"form\": \"f2-mix\", \"permit\": \"011d48d8f8ee3f0d5b092bd9027c52be48d1a15356796fd0b7baf6d17a481cb6\", \"source\": \"b67b4c752bb223ac90eb144ffa98c9f6d90d49ea47805a456a7d309b6d0a0bb4\", \"style\": \"separate\"}",
+      "name": "印台账房独立验收许可范围",
+      "ok": true,
+      "stage": "stage2"
+    },
+    {
+      "detail": "",
+      "name": "混底版合印返回业务挂起 pending（不是统计错误、不是 Rejected）",
+      "ok": true,
+      "stage": "stage2"
+    },
+    {
+      "detail": "",
+      "name": "挂起回执可回读且原请求号重送得到同一回执",
+      "ok": true,
+      "stage": "stage2"
+    },
+    {
+      "detail": "{\"form\": \"f2-mix\", \"initial\": {\"high\": \"flat\", \"low\": \"flat\"}, \"passes\": 0, \"permit\": \"011d48d8f8ee3f0d5b092bd9027c52be48d1a15356796fd0b7baf6d17a481cb6\", \"printed\": {}, \"shims\": {\"high\": \"flat\", \"low\": \"flat\"}}",
+      "name": "挂起不消耗任何窗与压印次数",
+      "ok": true,
+      "stage": "stage2"
+    },
+    {
+      "detail": "['join-mixed']",
+      "name": "挂起请求进入巡检 held 清单",
+      "ok": true,
+      "stage": "stage2"
+    },
+    {
+      "detail": "",
+      "name": "tol=2 左窗采用候选版 trial，料量 5 / 磨耗 17",
+      "ok": true,
+      "stage": "stage2"
+    },
+    {
+      "detail": "",
+      "name": "tol=4 右窗沿用旧版 standard，料量 1 / 磨耗 1",
+      "ok": true,
+      "stage": "stage2"
+    },
+    {
+      "detail": "{\"usage\": {\"by_backing\": {\"standard\": \"1\", \"trial\": \"5\"}, \"form\": \"f2-mix\", \"impressions\": 2, \"spent\": 2}, \"material\": {\"form\": \"f2-mix\", \"passes\": 2, \"printed\": 2, \"removed\": \"6\", \"trial_windows\": 1}}",
+      "name": "方式 A 用掉 2 次压印、2 个窗，印台独立料量 6",
+      "ok": true,
+      "stage": "stage2"
+    },
+    {
+      "detail": "",
+      "name": "分窗交付后原合印挂起仍可重送且不新增压印",
+      "ok": true,
+      "stage": "stage2"
+    },
+    {
+      "detail": "",
+      "name": "uniform 策略在 b2 不获准后给空获准集 → 全纸保守旧版",
+      "ok": true,
+      "stage": "stage3"
+    },
+    {
+      "detail": "",
+      "name": "方式 B 一次合印 1 次压印，两窗均为 standard",
+      "ok": true,
+      "stage": "stage3"
+    },
+    {
+      "detail": "{\"material\": {\"form\": \"f2-mix\", \"passes\": 1, \"printed\": 2, \"removed\": \"8\", \"trial_windows\": 0}, \"backing_use\": {\"form\": \"f2-mix\", \"passes\": 1, \"totals\": {\"standard\": {\"removed\": \"8\", \"windows\": 2}, \"trial\": {\"removed\": \"0\", \"windows\": 0}}}}",
+      "name": "印台独立记录方式 B 料量 removed=8、旧版 2 窗",
+      "ok": true,
+      "stage": "stage3"
+    },
+    {
+      "detail": "",
+      "name": "两方式压印次数对照 2 vs 1",
+      "ok": true,
+      "stage": "stage3"
+    },
+    {
+      "detail": "",
+      "name": "两方式印台材料对照 6 vs 8",
+      "ok": true,
+      "stage": "stage3"
+    },
+    {
+      "detail": "",
+      "name": "同一按带证据的判定不变（b1 获准 / b2 拒绝）",
+      "ok": true,
+      "stage": "stage4"
+    },
+    {
+      "detail": "",
+      "name": "许可仍只批准 b1",
+      "ok": true,
+      "stage": "stage4"
+    },
+    {
+      "detail": "{'status': 'ok'}",
+      "name": "HTTP 印台服务启动 /healthz=ok",
+      "ok": true,
+      "stage": "stage4"
+    },
+    {
+      "detail": "",
+      "name": "HTTP 读回按带许可范围",
+      "ok": true,
+      "stage": "stage4"
+    },
+    {
+      "detail": "",
+      "name": "先完成左窗：实测容差 1 落在 [1,2] → trial，料量 10 / 磨耗 32",
+      "ok": true,
+      "stage": "stage4"
+    },
+    {
+      "detail": "",
+      "name": "未印右窗合法换上补量 3 垫片：2 → 5",
+      "ok": true,
+      "stage": "stage4"
+    },
+    {
+      "detail": "{\"form\": \"f2-shim\", \"meter\": {\"limit\": \"5\", \"shim\": \"raised\", \"stations\": 5, \"window\": \"right\"}, \"taken\": false}",
+      "name": "HTTP 实测右窗工作容差为 5",
+      "ok": true,
+      "stage": "stage4"
+    },
+    {
+      "detail": "",
+      "name": "重启前纸态：左已印、右 raised、累计 1 压印",
+      "ok": true,
+      "stage": "stage4"
+    },
+    {
+      "detail": "",
+      "name": "重启后 SQLite 纸态完整保留",
+      "ok": true,
+      "stage": "stage4"
+    },
+    {
+      "detail": "",
+      "name": "重启后实测容差仍为 5",
+      "ok": true,
+      "stage": "stage4"
+    },
+    {
+      "detail": "{\"backing\": \"standard\", \"clean_stations\": 5, \"limit\": \"5\", \"removed\": \"0\", \"shim\": \"raised\", \"station_removed\": [\"0\", \"0\", \"0\", \"0\", \"0\"], \"stations\": 5, \"stations_reworked\": 0, \"wear\": \"0\", \"window\": \"right\"}",
+      "name": "实测容差 5 不在获准带 [1,2]（[4,5] 已被全带审计否决）→ 机台采用旧版 standard",
+      "ok": true,
+      "stage": "stage4"
+    },
+    {
+      "detail": "",
+      "name": "旧版在容差 5 的实物料量为零（顶工位读数恰为 5），零磨耗窗照常交付",
+      "ok": true,
+      "stage": "stage4"
+    },
+    {
+      "detail": "",
+      "name": "累计压印次数 = 2，两窗均完成",
+      "ok": true,
+      "stage": "stage4"
+    },
+    {
+      "detail": "",
+      "name": "HTTP 回读左窗原成品与换垫片回执（与首次响应逐字一致）",
+      "ok": true,
+      "stage": "stage4"
+    },
+    {
+      "detail": "",
+      "name": "HTTP 回读右窗续印回执",
+      "ok": true,
+      "stage": "stage4"
+    },
+    {
+      "detail": "{\"usage\": {\"by_backing\": {\"standard\": \"0\", \"trial\": \"10\"}, \"form\": \"f2-shim\", \"impressions\": 2, \"spent\": 2}, \"events\": 3}",
+      "name": "CLI 独立账本累计压印 2、动作 3 条（左印/垫片/右印）",
+      "ok": true,
+      "stage": "stage4"
+    },
+    {
+      "detail": "",
+      "name": "CLI 回读三类回执与 HTTP 一致",
+      "ok": true,
+      "stage": "stage4"
+    },
+    {
+      "detail": "{\"action\": \"print\", \"after\": {\"passes\": 2, \"printed\": [\"left\", \"right\"], \"shims\": {\"left\": \"flat\", \"right\": \"raised\"}}, \"before\": {\"passes\": 1, \"printed\": [\"left\"], \"shims\": {\"left\": \"flat\", \"right\": \"raised\"}}, \"form\": \"f2-shim\", \"joined\": false, \"passes_used\": 1, \"permit\": \"3b791ba220badf961cf4e0c0140546edab25fab1c5ab60a08f6b5cdb9bd85f44\", \"ref\": \"right-after-restart\", \"sheets\": [{\"backing\": \"st",
+      "name": "原请求号重送取得同一原回执（幂等，不新增压印）",
+      "ok": true,
+      "stage": "stage4"
+    },
+    {
+      "detail": "",
+      "name": "重送后累计压印仍为 2，回执不变",
+      "ok": true,
+      "stage": "stage4"
+    }
+  ],
+  "ok": true,
+  "stages": {
+    "comparison": {
+      "A_impressions": 2,
+      "A_removed": "6",
+      "A_wear_sum": "18",
+      "B_impressions": 1,
+      "B_removed": "8",
+      "B_wear_sum": "18",
+      "chosen_duty_mode": "A per-band approval + split delivery",
+      "same_paper": "f2-mix windows low@2 / high@4, identical meter sequences and evidence",
+      "tradeoff": "B saves 1 impression but consumes 2 more erased-thickness units (8 vs 6) and forces the old plate on the tol-2 window whose band [1,2] certifies the candidate; A routes each window to its band-authorized plate at the cost of one extra pass."
+    },
+    "mode_a": {
+      "by_backing": {
+        "standard": "1",
+        "trial": "5"
+      },
+      "impressions": 2,
+      "mode": "per-band split delivery (chosen duty mode)",
+      "pending_ref": "join-mixed",
+      "removed_total": "6",
+      "wear_total": "18",
+      "windows": 2
+    },
+    "mode_b": {
+      "by_backing": {
+        "standard": {
+          "removed": "8",
+          "windows": 2
+        },
+        "trial": {
+          "removed": "0",
+          "windows": 0
+        }
+      },
+      "impressions": 1,
+      "mode": "single joined impression, conservative old plate across the sheet",
+      "removed_total": "8",
+      "wear_total": "18",
+      "windows": 2
+    },
+    "stage1_audit": {
+      "eligible": false,
+      "hi": "1",
+      "hi_difference": "0",
+      "id": "band01",
+      "lo": "0",
+      "lo_difference": "0",
+      "points": [
+        {
+          "above": [
+            6,
+            2
+          ],
+          "difference": "0",
+          "standard": "41/6",
+          "tolerance": "0",
+          "trial": "41/6"
+        },
+        {
+          "above": [
+            6,
+            2
+          ],
+          "difference": "1/6",
+          "standard": "21/4",
+          "tolerance": "1/2",
+          "trial": "65/12"
+        },
+        {
+          "above": [
+            1,
+            2
+          ],
+          "difference": "0",
+          "standard": "25/6",
+          "tolerance": "1",
+          "trial": "25/6"
+        }
+      ],
+      "rule": "whole-closed-band",
+      "worst_difference": "1/6",
+      "worst_tolerance": "1/2"
+    },
+    "stage1_receipt": {
+      "action": "print",
+      "after": {
+        "passes": 1,
+        "printed": [
+          "win34"
+        ],
+        "shims": {
+          "win34": "flat"
+        }
+      },
+      "before": {
+        "passes": 0,
+        "printed": [],
+        "shims": {
+          "win34": "flat"
+        }
+      },
+      "form": "f1-band",
+      "joined": false,
+      "passes_used": 1,
+      "permit": "1da1788c004ccf176e792af4db89f0d86310c219a9eb29fa4b4e4b1166b79400",
+      "ref": "press-3-4",
+      "sheets": [
+        {
+          "backing": "standard",
+          "clean_stations": 0,
+          "limit": "3/4",
+          "removed": "13/2",
+          "shim": "flat",
+          "station_removed": [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4",
+            "21/4"
+          ],
+          "stations": 6,
+          "stations_reworked": 6,
+          "wear": "223/8",
+          "window": "win34"
+        }
+      ],
+      "state": "printed",
+      "windows": [
+        "win34"
+      ]
+    },
+    "stage2_audit": [
+      {
+        "eligible": true,
+        "hi": "2",
+        "hi_difference": "0",
+        "id": "b1",
+        "lo": "1",
+        "lo_difference": "-2/5",
+        "points": [
+          {
+            "above": [
+              3,
+              5
+            ],
+            "difference": "-2/5",
+            "standard": "34/5",
+            "tolerance": "1",
+            "trial": "32/5"
+          },
+          {
+            "above": [
+              3,
+              2
+            ],
+            "difference": "0",
+            "standard": "17/5",
+            "tolerance": "2",
+            "trial": "17/5"
+          }
+        ],
+        "rule": "whole-closed-band",
+        "worst_difference": "0",
+        "worst_tolerance": "2"
+      },
+      {
+        "eligible": false,
+        "hi": "5",
+        "hi_difference": "1/5",
+        "id": "b2",
+        "lo": "4",
+        "lo_difference": "3/5",
+        "points": [
+          {
+            "above": [
+              1,
+              1
+            ],
+            "difference": "3/5",
+            "standard": "1/5",
+            "tolerance": "4",
+            "trial": "4/5"
+          },
+          {
+            "above": [
+              0,
+              1
+            ],
+            "difference": "1/5",
+            "standard": "0",
+            "tolerance": "5",
+            "trial": "1/5"
+          }
+        ],
+        "rule": "whole-closed-band",
+        "worst_difference": "3/5",
+        "worst_tolerance": "4"
+      }
+    ],
+    "stage4": {
+      "final_passes": 2,
+      "left_receipt": {
+        "action": "print",
+        "after": {
+          "passes": 1,
+          "printed": [
+            "left"
+          ],
+          "shims": {
+            "left": "flat",
+            "right": "flat"
+          }
+        },
+        "before": {
+          "passes": 0,
+          "printed": [],
+          "shims": {
+            "left": "flat",
+            "right": "flat"
+          }
+        },
+        "form": "f2-shim",
+        "joined": false,
+        "passes_used": 1,
+        "permit": "3b791ba220badf961cf4e0c0140546edab25fab1c5ab60a08f6b5cdb9bd85f44",
+        "ref": "left-first",
+        "sheets": [
+          {
+            "backing": "trial",
+            "clean_stations": 0,
+            "limit": "1",
+            "removed": "10",
+            "shim": "flat",
+            "station_removed": [
+              "1",
+              "1",
+              "1",
+              "2",
+              "5"
+            ],
+            "stations": 5,
+            "stations_reworked": 5,
+            "wear": "32",
+            "window": "left"
+          }
+        ],
+        "state": "printed",
+        "windows": [
+          "left"
+        ]
+      },
+      "resend_identical": true,
+      "right_receipt": {
+        "action": "print",
+        "after": {
+          "passes": 2,
+          "printed": [
+            "left",
+            "right"
+          ],
+          "shims": {
+            "left": "flat",
+            "right": "raised"
+          }
+        },
+        "before": {
+          "passes": 1,
+          "printed": [
+            "left"
+          ],
+          "shims": {
+            "left": "flat",
+            "right": "raised"
+          }
+        },
+        "form": "f2-shim",
+        "joined": false,
+        "passes_used": 1,
+        "permit": "3b791ba220badf961cf4e0c0140546edab25fab1c5ab60a08f6b5cdb9bd85f44",
+        "ref": "right-after-restart",
+        "sheets": [
+          {
+            "backing": "standard",
+            "clean_stations": 5,
+            "limit": "5",
+            "removed": "0",
+            "shim": "raised",
+            "station_removed": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "stations": 5,
+            "stations_reworked": 0,
+            "wear": "0",
+            "window": "right"
+          }
+        ],
+        "state": "printed",
+        "windows": [
+          "right"
+        ]
+      },
+      "shim_receipt": {
+        "action": "shim",
+        "after": {
+          "passes": 1,
+          "printed": [
+            "left"
+          ],
+          "shims": {
+            "left": "flat",
+            "right": "raised"
+          }
+        },
+        "after_tolerance": "5",
+        "before": {
+          "passes": 1,
+          "printed": [
+            "left"
+          ],
+          "shims": {
+            "left": "flat",
+            "right": "flat"
+          }
+        },
+        "before_tolerance": "2",
+        "form": "f2-shim",
+        "permit": "3b791ba220badf961cf4e0c0140546edab25fab1c5ab60a08f6b5cdb9bd85f44",
+        "ref": "right-raise",
+        "shim": "raised",
+        "state": "shim-set",
+        "window": "right"
+      }
+    },
+    "stage4_port": 45337
+  }
+}

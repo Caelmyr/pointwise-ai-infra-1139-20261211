@@ -1,0 +1,66 @@
+{
+  "id": "f2-mix",
+  "witnesses": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+  ],
+  "bands": [
+    {
+      "id": "b1",
+      "lo": 1,
+      "hi": 2
+    },
+    {
+      "id": "b2",
+      "lo": 4,
+      "hi": 5
+    }
+  ],
+  "windows": [
+    {
+      "id": "low",
+      "ceiling": 2,
+      "shims": {
+        "flat": 0
+      },
+      "standard": [
+        0,
+        0,
+        4,
+        4,
+        5
+      ],
+      "trial": [
+        2,
+        2,
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "id": "high",
+      "ceiling": 4,
+      "shims": {
+        "flat": 0
+      },
+      "standard": [
+        0,
+        0,
+        4,
+        4,
+        5
+      ],
+      "trial": [
+        2,
+        2,
+        2,
+        3,
+        6
+      ]
+    }
+  ]
+}

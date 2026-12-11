@@ -1,0 +1,101 @@
+{
+  "delivery": "recut-f1-band",
+  "readings": [
+    {
+      "piece": "p5",
+      "head": "trial",
+      "strip": "t-5",
+      "revision": 1,
+      "read": 5,
+      "visible": true
+    },
+    {
+      "piece": "p5",
+      "head": "standard",
+      "strip": "s-5",
+      "revision": 1,
+      "read": 6,
+      "visible": true
+    },
+    {
+      "piece": "p4",
+      "head": "trial",
+      "strip": "t-4",
+      "revision": 1,
+      "read": 4,
+      "visible": true
+    },
+    {
+      "piece": "p4",
+      "head": "standard",
+      "strip": "s-4",
+      "revision": 1,
+      "read": 1,
+      "visible": true
+    },
+    {
+      "piece": "p3",
+      "head": "trial",
+      "strip": "t-3",
+      "revision": 1,
+      "read": 0,
+      "visible": true
+    },
+    {
+      "piece": "p3",
+      "head": "standard",
+      "strip": "s-3",
+      "revision": 1,
+      "read": 1,
+      "visible": true
+    },
+    {
+      "piece": "p2",
+      "head": "trial",
+      "strip": "t-2",
+      "revision": 1,
+      "read": 0,
+      "visible": true
+    },
+    {
+      "piece": "p2",
+      "head": "standard",
+      "strip": "s-2",
+      "revision": 1,
+      "read": 1,
+      "visible": true
+    },
+    {
+      "piece": "p1",
+      "head": "trial",
+      "strip": "t-1",
+      "revision": 1,
+      "read": 0,
+      "visible": true
+    },
+    {
+      "piece": "p1",
+      "head": "standard",
+      "strip": "s-1",
+      "revision": 1,
+      "read": 1,
+      "visible": true
+    },
+    {
+      "piece": "p0",
+      "head": "trial",
+      "strip": "t-0",
+      "revision": 1,
+      "read": 0,
+      "visible": true
+    },
+    {
+      "piece": "p0",
+      "head": "standard",
+      "strip": "s-0",
+      "revision": 1,
+      "read": 1,
+      "visible": true
+    }
+  ]
+}

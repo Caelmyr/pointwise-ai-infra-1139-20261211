@@ -43,12 +43,55 @@ def picture(old,new,tolerance):
             'difference':str(new_mean-old_mean),'above':[old.above(tolerance),new.above(tolerance)]}
 
 
+def band_candidates(band,old,new):
+    """All tolerances that can host the exact maximum of D(T) on a closed band.
+
+    Mean wear of a plate is piecewise quadratic in T: between two registered
+    thickness readings the active stations are fixed, so the delta of the two
+    mean-wear curves is a quadratic whose maximum on each closed segment is at
+    an endpoint or at its rational vertex.  Endpoints alone miss interior
+    regressions (the reported defect).
+    """
+    lo,hi = F(band['lo']),F(band['hi'])
+    grid = sorted({lo,hi}|{value for load in (old,new) for value in load.values if lo<=value<=hi})
+    candidates = set(grid)
+    for left,right in zip(grid,grid[1:]):
+        candidates.add(left)
+        candidates.add(right)
+        # On [left,right] no registered reading lies strictly inside, so the
+        # active stations are exactly those thicker than left.  Each plate's
+        # wear sum is Q(T) = s2 - 2*s1*T + k*T^2; D = (Q_new-Q_old)/n.
+        coefficients = []
+        for load in (old,new):
+            past = bisect_right(load.values,left)
+            coefficients.append((len(load.values)-past,
+                                 load.prefix[-1]-load.prefix[past],
+                                 load.squares[-1]-load.squares[past]))
+        (k_old,s1_old,s2_old),(k_new,s1_new,s2_new) = coefficients
+        dk = k_new-k_old
+        d1 = s1_new-s1_old
+        d2 = s2_new-s2_old
+        if dk:
+            vertex = d1/dk
+            if left<=vertex<=right:
+                candidates.add(vertex)
+    return sorted(candidates)
+
+
 def assess(band,old,new):
-    tested = sorted({F(band['lo']),F(band['hi'])})
-    trace = [picture(old,new,reading) for reading in tested]
-    worst = max(trace,key=lambda row:F(row['difference']))
-    return {**band,'points':trace,'eligible':F(worst['difference'])<=0,
-            'worst_tolerance':worst['tolerance'],'worst_difference':worst['difference']}
+    # The verdict scans every critical tolerance of the whole closed band,
+    # not just the two printed edges; all arithmetic stays rational.
+    trace = [picture(old,new,reading) for reading in band_candidates(band,old,new)]
+    by_tolerance = {row['tolerance']:row for row in trace}
+    worst = trace[0]
+    for row in trace[1:]:
+        if F(row['difference'])>F(worst['difference']):
+            worst = row
+    return {**band,'points':trace,'rule':'whole-closed-band',
+            'eligible':F(worst['difference'])<=0,
+            'worst_tolerance':worst['tolerance'],'worst_difference':worst['difference'],
+            'lo_difference':by_tolerance[str(F(band['lo']))]['difference'],
+            'hi_difference':by_tolerance[str(F(band['hi']))]['difference']}
 
 
 def rank_stats(load):

@@ -8,7 +8,9 @@ from .events import classifications,earlier,found,history,remember,window
 
 
 def choice(permit,state,name):
-    basis = live_card(permit,state['initial'],name)
+    # The plate is chosen against the tolerance the machine is actually set
+    # to right now; a legal shim exchange on an unprinted window moves it.
+    basis = live_card(permit,state['shims'],name)
     return backing_for(permit,basis['limit'])
 
 
@@ -20,6 +22,16 @@ def job(permit,state,event):
         return {'state':'already-printed'},state
     selected = [choice(permit,state,code) for code in names]
     measured = [press_window(permit,state['shims'],code,backing) for code,backing in zip(names,selected)]
+    if event['joined'] and len({row['backing'] for row in measured})>1:
+        # One joined impression physically carries one plate.  A per-band
+        # permit may correctly route windows to different plates; that join
+        # cannot be run as a single pass.  Suspend it as a readable receipt,
+        # consume nothing, and leave every window available for split delivery.
+        pending = {'state':'pending','reason':'mixed-backing-join','joined':True,
+                   'windows':list(names),'backings':sorted({row['backing'] for row in measured}),
+                   'plan':measured,'planned_impressions':len(names),
+                   'instruction':'deliver the windows with separate print requests'}
+        return pending,state
     passed = 1 if event['joined'] else len(names)
     contents = {**state['printed'],**{row['window']:row for row in measured}}
     used = {**state,'printed':contents,'passes':state['passes']+passed}

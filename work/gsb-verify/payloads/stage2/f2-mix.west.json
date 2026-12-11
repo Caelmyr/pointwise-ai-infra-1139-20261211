@@ -1,0 +1,45 @@
+{
+  "delivery": "west",
+  "readings": [
+    {
+      "piece": "p0",
+      "head": "trial",
+      "strip": "t-0",
+      "revision": 1,
+      "read": 2,
+      "visible": true
+    },
+    {
+      "piece": "p1",
+      "head": "trial",
+      "strip": "t-1",
+      "revision": 1,
+      "read": 2,
+      "visible": true
+    },
+    {
+      "piece": "p2",
+      "head": "trial",
+      "strip": "t-2",
+      "revision": 1,
+      "read": 2,
+      "visible": true
+    },
+    {
+      "piece": "p3",
+      "head": "trial",
+      "strip": "t-3",
+      "revision": 1,
+      "read": 3,
+      "visible": true
+    },
+    {
+      "piece": "p4",
+      "head": "trial",
+      "strip": "t-4",
+      "revision": 1,
+      "read": 6,
+      "visible": true
+    }
+  ]
+}

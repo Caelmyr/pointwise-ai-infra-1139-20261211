@@ -1,0 +1,19 @@
+{"port":45337}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/src/glazewash/__main__.py", line 96, in <module>
+    raise SystemExit(run())
+                     ^^^^^
+  File "/workspace/src/glazewash/__main__.py", line 78, in run
+    return serve(args.room,args.listen,args.port)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/src/glazewash/http.py", line 69, in serve
+    service.serve_forever(poll_interval=.01)
+  File "/usr/lib/python3.11/socketserver.py", line 233, in serve_forever
+    ready = selector.select(poll_interval)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/selectors.py", line 415, in select
+    fd_event_list = self._selector.poll(timeout)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

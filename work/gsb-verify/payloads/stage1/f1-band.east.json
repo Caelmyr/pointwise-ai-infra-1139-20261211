@@ -1,0 +1,53 @@
+{
+  "delivery": "east",
+  "readings": [
+    {
+      "piece": "p0",
+      "head": "standard",
+      "strip": "s-0",
+      "revision": 1,
+      "read": 1,
+      "visible": true
+    },
+    {
+      "piece": "p1",
+      "head": "standard",
+      "strip": "s-1",
+      "revision": 1,
+      "read": 1,
+      "visible": true
+    },
+    {
+      "piece": "p2",
+      "head": "standard",
+      "strip": "s-2",
+      "revision": 1,
+      "read": 1,
+      "visible": true
+    },
+    {
+      "piece": "p3",
+      "head": "standard",
+      "strip": "s-3",
+      "revision": 1,
+      "read": 1,
+      "visible": true
+    },
+    {
+      "piece": "p4",
+      "head": "standard",
+      "strip": "s-4",
+      "revision": 1,
+      "read": 1,
+      "visible": true
+    },
+    {
+      "piece": "p5",
+      "head": "standard",
+      "strip": "s-5",
+      "revision": 1,
+      "read": 6,
+      "visible": true
+    }
+  ]
+}
