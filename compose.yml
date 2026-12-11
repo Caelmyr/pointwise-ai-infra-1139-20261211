@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    ports:
+      - '127.0.0.1:23252:23252'
+    volumes:
+      - pressroom:/pressroom
+    healthcheck:
+      test: ['CMD', 'python', '-c', "from urllib.request import urlopen; urlopen('http://127.0.0.1:23252/healthz', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 4
+volumes:
+  pressroom:

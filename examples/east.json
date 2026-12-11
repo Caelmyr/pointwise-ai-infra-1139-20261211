@@ -1,0 +1,37 @@
+{
+  "delivery": "east",
+  "readings": [
+    {
+      "piece": "piece-0",
+      "head": "standard",
+      "strip": "standard-0",
+      "revision": 1,
+      "read": 0,
+      "visible": true
+    },
+    {
+      "piece": "piece-2",
+      "head": "standard",
+      "strip": "standard-2",
+      "revision": 1,
+      "read": 3,
+      "visible": true
+    },
+    {
+      "piece": "piece-0",
+      "head": "trial",
+      "strip": "trial-0",
+      "revision": 1,
+      "read": 0,
+      "visible": true
+    },
+    {
+      "piece": "piece-2",
+      "head": "trial",
+      "strip": "trial-2",
+      "revision": 1,
+      "read": 2,
+      "visible": true
+    }
+  ]
+}
